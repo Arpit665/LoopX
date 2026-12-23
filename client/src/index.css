@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #064e3b !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
