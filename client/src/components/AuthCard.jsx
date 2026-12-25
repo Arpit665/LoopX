@@ -56,7 +56,7 @@ export default function AuthCard() {
   };
 
   return (
-    <div className="max-w-md mx-auto rounded-2xl border border-emerald-700/70 bg-emerald-900/50 p-6 sm:p-8 shadow-xl">
+    <div className="auth-card app-panel max-w-md mx-auto rounded-2xl border p-6 sm:p-8">
       <div className="space-y-1 mb-6">
         <h1 className="text-2xl font-bold text-white">
           {mode === 'signup' ? 'Create your CircuLoop account' : 'Welcome back'}
@@ -66,7 +66,7 @@ export default function AuthCard() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-emerald-950/70 border border-emerald-800 mb-5">
+      <div className="auth-mode-tabs grid grid-cols-2 gap-1 p-1 rounded-xl border mb-5">
         <button
           type="button"
           onClick={() => {
@@ -112,10 +112,11 @@ export default function AuthCard() {
               <input
                 type="text"
                 required
+                maxLength={120}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Arpit Pandey"
-                className="w-full rounded-xl bg-emerald-950 border border-emerald-700 px-3.5 py-2.5 text-white placeholder-[#B7E4CC]/60 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                className="app-field w-full px-3.5 py-2.5 placeholder-[#B7E4CC]/60 focus:outline-none"
               />
             </div>
             <div>
@@ -123,7 +124,7 @@ export default function AuthCard() {
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="w-full rounded-xl bg-emerald-950 border border-emerald-700 px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                className="app-field w-full px-3.5 py-2.5 focus:outline-none"
               >
                 <option value="generator">Waste Generator (Factory / Campus / MSME)</option>
                 <option value="buyer">Recycler / B2B Buyer</option>
@@ -140,7 +141,7 @@ export default function AuthCard() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-xl bg-emerald-950 border border-emerald-700 px-3.5 py-2.5 text-white placeholder-[#B7E4CC]/60 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            className="app-field w-full px-3.5 py-2.5 placeholder-[#B7E4CC]/60 focus:outline-none"
           />
         </div>
 
@@ -153,14 +154,14 @@ export default function AuthCard() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Min 6 characters"
-            className="w-full rounded-xl bg-emerald-950 border border-emerald-700 px-3.5 py-2.5 text-white placeholder-[#B7E4CC]/60 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            className="app-field w-full px-3.5 py-2.5 placeholder-[#B7E4CC]/60 focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 rounded-xl bg-emerald-400 text-emerald-950 font-bold hover:bg-emerald-300 disabled:opacity-60 transition"
+          className="app-primary-button w-full py-2.5 font-bold disabled:opacity-60 transition"
         >
           {loading
             ? 'Please wait…'

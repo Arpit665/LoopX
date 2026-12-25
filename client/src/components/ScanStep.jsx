@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { AlertCircle, ArrowRight, Camera, Upload, Zap } from 'lucide-react';
 import { SCAN_PRESETS } from '../constants';
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+import { apiRequest } from '../api';
 
 export default function ScanStep({ onScanned }) {
   const [preview, setPreview] = useState('');
+  const [selectedFile, setSelectedFile] = useState(null);
   const [mimeType, setMimeType] = useState('image/jpeg');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -16,6 +16,7 @@ export default function ScanStep({ onScanned }) {
     if (!file) return;
     setError('');
     setResult(null);
+    setSelectedFile(file);
     setMimeType(file.type || 'image/jpeg');
 
     const reader = new FileReader();
@@ -29,30 +30,15 @@ export default function ScanStep({ onScanned }) {
     setError('');
 
     try {
-      const res = await fetch(`${API_BASE}/api/grade-material`, {
+      const data = await apiRequest('/api/grade-material', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ imageBase64: preview, mimeType }),
       });
-
-      const rawText = await res.text();
-      let data = {};
-      try {
-        data = rawText ? JSON.parse(rawText) : {};
-      } catch {
-        throw new Error(
-          'Backend returned a non-JSON response. Make sure server/server.js is running on port 5000.'
-        );
-      }
-
-      if (!res.ok) {
-        throw new Error(data.error || `Server error (${res.status})`);
-      }
       setResult(data);
     } catch (err) {
       setError(
         err.message ||
-          'Could not reach the Node server. Start server/server.js on port 5000.'
+          'Could not reach the Node server. Start the API server on port 5001.'
       );
     } finally {
       setLoading(false);
@@ -62,12 +48,13 @@ export default function ScanStep({ onScanned }) {
   const handlePreset = (preset) => {
     setError('');
     setPreview('');
+    setSelectedFile(null);
     const { label, ...scanData } = preset;
     setResult(scanData);
   };
 
   return (
-    <section className="rounded-2xl border border-emerald-700/70 bg-emerald-900/45 p-6 sm:p-8 space-y-6">
+    <section className="scan-step app-panel rounded-2xl border p-6 sm:p-8 space-y-6">
       <div className="space-y-1">
         <h2 className="text-2xl font-bold text-white">2. AI Material Scan</h2>
         <p className="text-sm text-[#E2F7EC]">
@@ -75,7 +62,7 @@ export default function ScanStep({ onScanned }) {
         </p>
       </div>
 
-      <label className="block cursor-pointer rounded-2xl border-2 border-dashed border-emerald-500/60 bg-emerald-950/60 hover:border-emerald-300 transition p-6 text-center">
+      <label className="scan-upload-panel block cursor-pointer rounded-2xl border-2 border-dashed hover:border-emerald-300 transition p-6 text-center">
         <input
           type="file"
           accept="image/*"
@@ -114,13 +101,13 @@ export default function ScanStep({ onScanned }) {
           type="button"
           onClick={handleScan}
           disabled={!preview || loading}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-400 text-emerald-950 font-bold hover:bg-emerald-300 disabled:opacity-50 transition"
+          className="app-primary-button inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold disabled:opacity-50 transition"
         >
           <Upload className="w-4 h-4" />
           {loading ? 'Grading with Gemini…' : 'Grade Material with AI'}
         </button>
         {preview && (
-          <label className="cursor-pointer px-4 py-2.5 rounded-xl border border-emerald-600 text-[#E2F7EC] text-sm font-medium hover:bg-emerald-800/70 transition">
+          <label           className="cursor-pointer px-4 py-2.5 rounded-xl border border-emerald-600 text-[#E2F7EC] text-sm font-medium hover:bg-emerald-800/70 transition">
             Choose another image
             <input type="file" accept="image/*" onChange={handleFile} className="hidden" />
           </label>
@@ -147,32 +134,38 @@ export default function ScanStep({ onScanned }) {
       </div>
 
       {result && (
-        <div className="rounded-2xl border border-emerald-400/60 bg-emerald-950/80 p-5 space-y-4">
+        <div className="scan-result-panel rounded-2xl border border-emerald-400/50 p-5 space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-emerald-900/70 p-3">
+            <div className="scan-result-metric rounded-xl p-3">
               <p className="text-xs text-[#B7E4CC]">Material</p>
               <p className="text-lg font-bold text-white">{result.material}</p>
             </div>
-            <div className="rounded-xl bg-emerald-900/70 p-3">
+            <div className="scan-result-metric rounded-xl p-3">
               <p className="text-xs text-[#B7E4CC]">Grade</p>
               <p className="text-lg font-bold text-emerald-300">Grade {result.grade}</p>
             </div>
-            <div className="rounded-xl bg-emerald-900/70 p-3">
+            <div className="scan-result-metric rounded-xl p-3">
               <p className="text-xs text-[#B7E4CC]">Confidence</p>
               <p className="text-lg font-bold text-white">{result.confidence}%</p>
             </div>
-            <div className="rounded-xl bg-emerald-900/70 p-3">
+            <div className="scan-result-metric rounded-xl p-3">
               <p className="text-xs text-[#B7E4CC]">Est. Weight</p>
               <p className="text-lg font-bold text-white">{result.estimatedWeightKg} kg</p>
             </div>
           </div>
 
           <p className="text-sm text-[#E2F7EC]">{result.notes}</p>
+          <p className="text-xs text-amber-200">
+            {result.estimateWarning ||
+              'Image-based weight and grade are estimates only. Confirm them with a physical inspection.'}
+          </p>
 
           <button
             type="button"
-            onClick={() => onScanned(result)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-emerald-950 font-bold hover:bg-emerald-100 transition"
+            onClick={() =>
+              onScanned({ ...result, imageFile: selectedFile, imagePreview: preview })
+            }
+            className="app-primary-button inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold transition"
           >
             Continue to Listing
             <ArrowRight className="w-4 h-4" />

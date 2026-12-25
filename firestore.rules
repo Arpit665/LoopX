@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsOrder(order) {
+      return signedIn() && (
+        order.buyerUid == request.auth.uid ||
+        order.sellerUid == request.auth.uid ||
+        order.assignedInspectorUid == request.auth.uid ||
+        request.auth.token.admin == true
+      );
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'tokens', 'createdAt'])
+        && request.resource.data.role in ['generator', 'buyer']
+        && request.resource.data.tokens == 0
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.createdAt is timestamp;
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow list: if false;
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120;
+      allow delete: if false;
+    }
+
+    match /listings/{listingId} {
+      allow read, write: if false;
+    }
+
+    match /orders/{orderId} {
+      allow get, list: if ownsOrder(resource.data);
+      allow create, update, delete: if false;
+
+      match /inspectionEvents/{eventId} {
+        allow get, list: if ownsOrder(
+          get(/databases/$(database)/documents/orders/$(orderId)).data
+        );
+        allow create, update, delete: if false;
+      }
+    }
+
+    match /certificates/{certificateId} {
+      allow get, list: if signedIn()
+        && (request.auth.uid in resource.data.ownerUids
+          || request.auth.token.admin == true);
+      allow create, update, delete: if false;
+    }
+
+    match /buyers/{buyerId} {
+      allow read, write: if false;
+    }
+
+    match /tokenLedger/{entryId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

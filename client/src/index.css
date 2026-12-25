@@ -2,6 +2,465 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 82% -10%, rgba(35, 122, 91, 0.24), transparent 34rem),
+    linear-gradient(135deg, #041813, #07231e 55%, #091b25);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  color: #eefcf4;
+  background:
+    radial-gradient(ellipse at 82% -10%, rgba(35, 122, 91, 0.24), transparent 34rem),
+    linear-gradient(135deg, #041813, #07231e 55%, #091b25);
+}
+
+.app-topbar {
+  border-color: rgba(131, 203, 161, 0.17);
+  background: rgba(3, 24, 20, 0.92);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.app-topbar-inner {
+  max-width: 1240px;
+  min-height: 68px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.app-brand-mark {
+  box-shadow: 0 8px 24px rgba(114, 227, 170, 0.18);
+}
+
+.app-nav-button {
+  min-height: 38px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 11px;
+  color: #cee7d8;
+  background: transparent;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.app-nav-button:hover,
+.app-nav-button.is-active {
+  border-color: rgba(131, 203, 161, 0.2);
+  background: #12392e;
+  color: #fff;
+}
+
+.app-nav-button.is-active {
+  color: #72e3aa;
+}
+
+.app-main {
+  width: min(100% - 32px, 1120px);
+  margin: 0 auto;
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+
+.app-main-market {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.account-tokens {
+  border-color: rgba(240, 198, 111, 0.28);
+  background: rgba(54, 43, 21, 0.52);
+}
+
+.app-icon-button {
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.app-icon-button:hover {
+  border-color: rgba(114, 227, 170, 0.5);
+  color: #72e3aa;
+}
+
+.role-gate {
+  display: grid;
+  min-height: min(75vh, 760px);
+  place-items: center;
+  padding: 46px 24px;
+}
+
+.role-gate-inner {
+  width: min(960px, 100%);
+  text-align: center;
+}
+
+.role-gate-pill {
+  border-color: rgba(131, 203, 161, 0.2);
+  background: rgba(13, 53, 43, 0.62);
+  color: #a4f0c3;
+}
+
+.role-gate-title {
+  max-width: 820px;
+  margin: 20px auto 0;
+  font-size: clamp(2.2rem, 5vw, 3.65rem);
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+}
+
+.role-gate-copy {
+  max-width: 680px;
+  margin: 16px auto 0;
+  color: #bed9c9;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.role-gate-grid {
+  margin-top: 34px;
+}
+
+.role-gate-card {
+  min-height: 230px;
+  border-color: rgba(131, 203, 161, 0.19);
+  background: linear-gradient(145deg, rgba(17, 61, 49, 0.9), rgba(8, 39, 34, 0.9));
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.15);
+  transition: transform 170ms ease, border-color 170ms ease, background 170ms ease;
+}
+
+.role-gate-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(114, 227, 170, 0.62);
+  background: linear-gradient(145deg, rgba(19, 70, 55, 0.96), rgba(8, 42, 35, 0.94));
+}
+
+.role-gate-card-seller:hover {
+  border-color: rgba(240, 198, 111, 0.62);
+}
+
+.role-gate-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.marketplace-shell {
+  color: #eefcf4;
+}
+
+.market-subnav {
+  border-color: rgba(131, 203, 161, 0.15);
+  background: rgba(5, 29, 24, 0.84);
+}
+
+.market-toolbar {
+  max-width: 1240px;
+  min-height: 66px;
+  margin: 0 auto;
+  gap: 10px;
+}
+
+.market-search-wrap {
+  max-width: 470px;
+}
+
+.market-search {
+  min-height: 42px;
+  border-color: rgba(131, 203, 161, 0.2);
+  border-radius: 11px;
+  background: rgba(8, 37, 31, 0.86);
+  color: #effcf4;
+}
+
+.market-search:focus {
+  border-color: #72e3aa;
+  box-shadow: 0 0 0 3px rgba(114, 227, 170, 0.1);
+}
+
+.market-control-button {
+  min-height: 39px;
+  border-color: rgba(131, 203, 161, 0.2);
+  border-radius: 10px;
+  background: rgba(10, 46, 38, 0.8);
+}
+
+.market-control-button:hover {
+  border-color: rgba(114, 227, 170, 0.55);
+}
+
+.market-control-button.is-active {
+  border-color: #72e3aa;
+  background: #72e3aa;
+  color: #052318;
+}
+
+.market-modal-backdrop {
+  background: rgba(1, 13, 11, 0.78);
+}
+
+.market-modal-panel {
+  border-color: rgba(131, 203, 161, 0.24);
+  background: linear-gradient(145deg, #0d3028, #071f1c);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.46);
+}
+
+.market-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.market-layout {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  align-items: start;
+}
+
+.market-filter-panel {
+  position: sticky;
+  top: 90px;
+  border-color: rgba(131, 203, 161, 0.17);
+  border-radius: 17px;
+  background: rgba(11, 42, 35, 0.76);
+}
+
+.market-filter-heading {
+  color: #e8f8ee;
+}
+
+.market-filter-chip {
+  border-radius: 8px;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.market-section-title {
+  margin-bottom: 14px;
+  color: #f2fcf5;
+}
+
+.market-listing-grid {
+  gap: 15px;
+}
+
+.market-listing-card {
+  border-color: rgba(131, 203, 161, 0.16);
+  border-radius: 17px;
+  background: rgba(11, 42, 35, 0.82);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.11);
+}
+
+.market-listing-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(114, 227, 170, 0.48);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.19);
+}
+
+.market-listing-image {
+  background:
+    radial-gradient(circle at 78% 24%, rgba(167, 229, 187, 0.22), transparent 23%),
+    linear-gradient(135deg, #174b3b, #0b2b29 70%, #1a3b3e);
+}
+
+.market-listing-image img {
+  transition: transform 280ms ease, opacity 200ms ease;
+}
+
+.market-listing-card:hover .market-listing-image img {
+  transform: scale(1.035);
+}
+
+.market-card-body {
+  padding: 16px;
+}
+
+.market-card-title {
+  min-height: 42px;
+  line-height: 1.35;
+}
+
+.market-card-action {
+  border-radius: 9px;
+}
+
+.market-empty-state {
+  border-color: rgba(131, 203, 161, 0.17);
+  border-radius: 16px;
+  background: rgba(11, 42, 35, 0.62);
+}
+
+.market-cart-row,
+.market-order-card {
+  border-color: rgba(131, 203, 161, 0.17);
+  border-radius: 16px;
+  background: rgba(11, 42, 35, 0.78);
+}
+
+.market-order-card {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+}
+
+.market-progress-track {
+  height: 6px;
+  background: #041712;
+}
+
+.market-progress-value {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4bc88a, #a5f2c5);
+}
+
+.market-stage-card {
+  min-height: 112px;
+  border-radius: 12px;
+  line-height: 1.45;
+}
+
+.market-audit-panel {
+  border-color: rgba(131, 203, 161, 0.22);
+  border-radius: 14px;
+  background: rgba(2, 23, 19, 0.42);
+}
+
+.market-certified-box {
+  border-color: rgba(114, 227, 170, 0.43);
+  border-radius: 13px;
+  background: rgba(34, 111, 75, 0.14);
+}
+
+.market-primary-button {
+  border-radius: 9px;
+  background: #72e3aa;
+  color: #052318;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.market-primary-button:hover {
+  transform: translateY(-1px);
+  background: #a4f0c3;
+}
+
+.app-panel {
+  border-color: rgba(131, 203, 161, 0.2);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(14, 53, 43, 0.95), rgba(7, 34, 30, 0.96));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+}
+
+.app-field {
+  border-color: rgba(131, 203, 161, 0.2);
+  border-radius: 10px;
+  background: #08251f;
+  color: #eefcf4;
+}
+
+.app-field:focus {
+  border-color: #72e3aa;
+  box-shadow: 0 0 0 3px rgba(114, 227, 170, 0.1);
+}
+
+.app-primary-button {
+  border-radius: 10px;
+  background: #72e3aa;
+  color: #032116;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.app-primary-button:hover {
+  transform: translateY(-1px);
+  background: #9af0bf;
+}
+
+.auth-mode-tabs {
+  border-color: rgba(131, 203, 161, 0.17);
+  background: rgba(2, 23, 19, 0.64);
+}
+
+.scan-upload-panel {
+  border-color: rgba(114, 227, 170, 0.38);
+  background: rgba(2, 23, 19, 0.5);
+}
+
+.scan-upload-panel:hover {
+  border-color: #a4f0c3;
+  background: rgba(10, 48, 38, 0.55);
+}
+
+.scan-result-panel {
+  background: rgba(2, 23, 19, 0.68);
+}
+
+.scan-result-metric {
+  border: 1px solid rgba(131, 203, 161, 0.13);
+  background: rgba(14, 58, 46, 0.65);
+}
+
+.certificate-qr-panel {
+  border: 1px solid rgba(131, 203, 161, 0.2);
+}
+
+.flow-progress-step {
+  min-height: 42px;
+  border-radius: 11px;
+}
+
+.certificate-panel {
+  border-color: rgba(114, 227, 170, 0.44);
+  background: linear-gradient(145deg, rgba(14, 58, 46, 0.97), rgba(5, 33, 31, 0.98) 66%, rgba(9, 40, 43, 0.98));
+}
+
+.certificate-detail {
+  min-height: 74px;
+  border: 1px solid rgba(131, 203, 161, 0.16);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(1, 21, 17, 0.28);
+}
+
+.market-filter-panel,
+.market-order-card,
+.market-cart-row,
+.market-modal-panel {
+  color: #eefcf4;
+}
+
+.market-primary-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.market-card-action:focus-visible,
+.market-control-button:focus-visible,
+.app-nav-button:focus-visible,
+.app-primary-button:focus-visible,
+.role-gate-card:focus-visible {
+  outline: 2px solid #a4f0c3;
+  outline-offset: 3px;
+}
+
+.history-card {
+  border-color: rgba(131, 203, 161, 0.2);
+  border-radius: 16px;
+  background: rgba(11, 42, 35, 0.78);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.history-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(114, 227, 170, 0.55);
+}
+
 @media print {
   body {
     background: #ffffff !important;
@@ -9,5 +468,54 @@
   }
   .no-print {
     display: none !important;
+  }
+
+  .app-shell,
+  .certificate-panel {
+    background: #ffffff !important;
+    color: #064e3b !important;
+  }
+}
+
+@media (max-width: 850px) {
+  .market-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .market-filter-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .market-filter-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-topbar-inner {
+    justify-content: center;
+  }
+
+  .app-nav-button {
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 11px;
+  }
+
+  .app-main {
+    width: min(100% - 24px, 1120px);
+    padding-top: 24px;
+  }
+
+  .app-main-market {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .role-gate {
+    min-height: 68vh;
+    padding: 34px 16px;
   }
 }
